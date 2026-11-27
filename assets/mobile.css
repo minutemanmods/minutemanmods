@@ -1,0 +1,56 @@
+/* Minuteman Mods mobile layout — rules based on the exported page structure. */
+@media (max-width: 991.98px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  body { -webkit-text-size-adjust:100%; }
+  #__next, #__next > main, #sections-container { width:100%; max-width:100%; min-width:0; height:auto !important; min-height:0; }
+  #sections-container > div { width:100%; max-width:100%; min-width:0; }
+  #sections-container > div:not(#header):not(#footer) { overflow:visible; }
+  img, picture, video, iframe, svg { max-width:100%; }
+  img { height:auto; }
+  iframe { width:100%; }
+  [style*="width:"] { max-width:100% !important; }
+  [style*="min-width:"] { min-width:0 !important; }
+  .container, .container-sm, .container-md, .container-lg, .container-xl, .container-xxl { width:100% !important; max-width:100% !important; }
+  .row { --bs-gutter-x:1.25rem; margin-left:calc(var(--bs-gutter-x)*-.5); margin-right:calc(var(--bs-gutter-x)*-.5); }
+  .row > * { min-width:0; }
+  p, li, a, h1, h2, h3, h4, h5, h6 { overflow-wrap:anywhere; }
+  h1 { font-size:clamp(2rem,7vw,3.25rem); line-height:1.12; }
+  h2 { font-size:clamp(1.65rem,5.8vw,2.65rem); line-height:1.16; }
+  h3 { font-size:clamp(1.3rem,4.5vw,2rem); line-height:1.2; }
+  input, select, textarea { max-width:100%; box-sizing:border-box; }
+  .btn { white-space:normal; }
+  /* Sticky header remains full-width; its menu is positioned relative to the viewport. */
+  #Header { width:100%; max-width:100%; }
+  #Header nav.container { padding-left:14px !important; padding-right:14px !important; }
+  #Header .f8t3auf { padding-left:0 !important; padding-right:0 !important; }
+  #Header .f13sg7dk { gap:12px; }
+  #Header .f13sg7dk > a { flex:0 1 auto; min-width:0; }
+  #Header .f13sg7dk > a img { max-width:min(58vw,220px) !important; }
+  [aria-label="Open menu"] { display:flex !important; align-items:center; justify-content:center; width:44px; height:44px; min-width:44px; cursor:pointer; }
+  .f1riac97 { position:fixed !important; top:76px !important; right:10px !important; left:auto !important; width:min(420px,calc(100vw - 20px)) !important; max-width:calc(100vw - 20px) !important; max-height:calc(100dvh - 88px) !important; overflow-y:auto !important; overflow-x:hidden !important; box-sizing:border-box !important; z-index:10000 !important; }
+  .f1riac97.mm-menu-open { display:flex !important; }
+  .f1riac97 .f73qffw { width:100%; max-width:100%; box-sizing:border-box; padding:18px !important; }
+  .f1riac97 li, .f1riac97 a { max-width:100%; }
+  .f1riac97 .btn { width:100%; }
+  .f1lmd2dl { height:auto !important; min-height:240px; max-height:none; }
+  section, footer, header { max-width:100%; }
+  form { width:100%; max-width:100%; }
+  table { display:block; max-width:100%; overflow-x:auto; }
+}
+@media (max-width:767.98px) {
+  .container, .container-sm, .container-md, .container-lg, .container-xl, .container-xxl { padding-left:16px !important; padding-right:16px !important; }
+  .row { --bs-gutter-x:1rem; }
+  .row > .col, .row > [class*="col-"] { flex:0 0 100% !important; width:100% !important; max-width:100% !important; }
+  #sections-container > div:not(#header):not(#footer) > section,
+  #sections-container > div:not(#header):not(#footer) > div { max-width:100%; }
+  .f1lmd2dl { min-height:220px; }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea { width:100%; }
+  .social-network-links { flex-wrap:wrap; }
+}
+@media (max-width:575.98px) {
+  .container, .container-sm, .container-md, .container-lg, .container-xl, .container-xxl { padding-left:14px !important; padding-right:14px !important; }
+  h1 { font-size:clamp(1.8rem,8vw,2.5rem); }
+  h2 { font-size:clamp(1.5rem,6.5vw,2.1rem); }
+  p { line-height:1.55; }
+  .btn, button { max-width:100%; }
+}

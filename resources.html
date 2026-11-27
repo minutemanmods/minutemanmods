@@ -91,13 +91,14 @@ if(document.readyState==="loading"){
 }else{start();}
 })();</script>
 <script>
+/* Accessible mobile navigation for Minuteman Mods */
 (function () {
-  function setupMobileMenu() {
+  function initMobileNavigation() {
     var button = document.querySelector('[aria-label="Open menu"]');
-    if (!button || button.dataset.menuReady) return;
+    if (!button || button.dataset.mobileNavigationReady) return;
     var menu = button.parentElement.querySelector('.f1riac97');
     if (!menu) return;
-    button.dataset.menuReady = 'true';
+    button.dataset.mobileNavigationReady = 'true';
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-haspopup', 'true');
 
@@ -107,9 +108,9 @@ if(document.readyState==="loading"){
     }
     function toggleMenu(event) {
       if (event) event.stopPropagation();
-      var isOpen = button.getAttribute('aria-expanded') === 'true';
-      menu.style.display = isOpen ? 'none' : 'flex';
-      button.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      var open = button.getAttribute('aria-expanded') === 'true';
+      menu.style.display = open ? 'none' : 'flex';
+      button.setAttribute('aria-expanded', open ? 'false' : 'true');
     }
     button.addEventListener('click', toggleMenu);
     button.addEventListener('keydown', function (event) {
@@ -132,9 +133,9 @@ if(document.readyState==="loading"){
     });
   }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', setupMobileMenu);
+    document.addEventListener('DOMContentLoaded', initMobileNavigation);
   } else {
-    setupMobileMenu();
+    initMobileNavigation();
   }
 })();
 </script>

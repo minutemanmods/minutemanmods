@@ -136,4 +136,28 @@ if(document.readyState==="loading"){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupMobileMenu); else setupMobileMenu();
 })();
 </script>
+
+<script id="mm-mobile-navigation">
+(function mmMobileNavInit(){
+  function setup(){
+    var button=document.querySelector('[aria-label="Open menu"]');
+    if(!button || button.dataset.mmBound) return;
+    var menu=button.parentElement && button.parentElement.querySelector('.f1riac97');
+    if(!menu) return;
+    button.dataset.mmBound='1';
+    button.setAttribute('aria-expanded','false');
+    button.setAttribute('aria-controls','mm-mobile-menu');
+    menu.id='mm-mobile-menu';
+    function close(){menu.classList.remove('mm-menu-open');menu.style.display='none';button.setAttribute('aria-expanded','false');}
+    function toggle(){var open=!menu.classList.contains('mm-menu-open');if(open){menu.classList.add('mm-menu-open');menu.style.display='flex';button.setAttribute('aria-expanded','true');}else{close();}}
+    button.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();toggle();});
+    button.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+    document.addEventListener('click',function(e){if(!menu.contains(e.target)&&!button.contains(e.target))close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+    menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close);});
+    close();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+})();
+</script>
 </body></html>

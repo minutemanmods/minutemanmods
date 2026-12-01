@@ -54,3 +54,24 @@
   p { line-height:1.55; }
   .btn, button { max-width:100%; }
 }
+
+/* Restore document scrolling on phones and tablets. The exported page CSS
+   fixes html/body/#__next to 100vh and hides vertical overflow. */
+@media (max-width: 991.98px) {
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+  body #__next {
+    height: auto !important;
+    min-height: 100vh;
+    overflow: visible !important;
+  }
+  #sections-container {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+}

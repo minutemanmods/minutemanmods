@@ -94,38 +94,7 @@ if(document.readyState==="loading"){
   document.addEventListener("DOMContentLoaded",start);
 }else{start();}
 })();</script>
-<script>
-(function () {
-  function setupMobileMenu() {
-    var button = document.querySelector('[aria-label="Open menu"]');
-    if (!button || button.dataset.mobileMenuReady === '1') return;
-    var menu = button.parentElement && button.parentElement.querySelector('.f1riac97');
-    if (!menu) menu = button.closest('.position-relative') && button.closest('.position-relative').querySelector('.f1riac97');
-    if (!menu) return;
-    button.dataset.mobileMenuReady = '1';
-    button.setAttribute('role', 'button');
-    button.setAttribute('tabindex', '0');
-    button.setAttribute('aria-expanded', 'false');
-    menu.setAttribute('aria-label', 'Main navigation');
-    menu.setAttribute('id', menu.id || 'mobile-main-navigation');
-    button.setAttribute('aria-controls', menu.id);
-    function closeMenu() { menu.classList.remove('mm-menu-open'); menu.style.display = ''; button.setAttribute('aria-expanded', 'false'); }
-    function toggleMenu() {
-      var opening = !menu.classList.contains('mm-menu-open');
-      menu.classList.toggle('mm-menu-open', opening);
-      menu.style.display = opening ? 'flex' : 'none';
-      button.setAttribute('aria-expanded', opening ? 'true' : 'false');
-    }
-    button.addEventListener('click', toggleMenu);
-    button.addEventListener('keydown', function (event) { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleMenu(); } });
-    menu.addEventListener('click', function (event) { if (event.target.closest('a')) closeMenu(); });
-    document.addEventListener('click', function (event) { if (!menu.contains(event.target) && !button.contains(event.target)) closeMenu(); });
-    document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeMenu(); });
-    window.addEventListener('resize', function () { if (window.innerWidth >= 992) closeMenu(); });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupMobileMenu); else setupMobileMenu();
-})();
-</script>
+
 
 <script id="mm-mobile-navigation">
 (function mmMobileNavInit(){
